@@ -5,6 +5,7 @@ defaultContentLanguage = "fr"
 title = "Le Neuget’s"
 enableRobotsTXT = true
 removePathAccents = true
+titleCaseStyle = "none"
 
 [taxonomies]
   rubrique = "rubriques"
