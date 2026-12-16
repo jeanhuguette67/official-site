@@ -1,6 +1,6 @@
 ---
 title: N°21 · La santé
-type: numero
+type: edition
 numero: 21
 theme: La santé
 date: 2026-12-01
