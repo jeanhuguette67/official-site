@@ -1,0 +1,8 @@
+<div class="conteneur bloc">
+  <h1 class="titre-page">Rubriques</h1>
+  <ul class="liste-rubriques">
+    {{ range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="ligne-meta">{{ .Count }} article{{ if gt .Count 1 }}s{{ end }}</span></li>
+    {{ end }}
+  </ul>
+</div>
