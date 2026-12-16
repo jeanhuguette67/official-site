@@ -1,8 +1,0 @@
-# Si vous hébergez sur Netlify plutôt que sur GitHub Pages
-[build]
-  command = "pip install -r requirements.txt && python tools/build_issue.py && hugo --minify -b \"$URL\""
-  publish = "public"
-
-[build.environment]
-  HUGO_VERSION = "0.147.0"
-  PYTHON_VERSION = "3.12"
