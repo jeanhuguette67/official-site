@@ -1,0 +1,134 @@
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-700-italic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Mrs Saint Delafield";src:url(../fonts/mrs-saint-delafield-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --papier:#fffdfb; --encre:#211b18; --douce:#645953; --filet:#eadcd5;
+  --peche:#fdd3c4; --peche-claire:#fff0ea; --sarcelle:#0e7480; --sarcelle-fonce:#0a5760; --orange:#ee8530;
+  --titre:"Playfair Display",Georgia,"Times New Roman",serif;
+  --script:"Mrs Saint Delafield","Brush Script MT",cursive;
+  --texte:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 1.0625rem/1.65 var(--texte);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sarcelle-fonce);text-underline-offset:.18em}
+a:hover{color:var(--orange)}
+:focus-visible{outline:3px solid var(--sarcelle);outline-offset:3px;border-radius:2px}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{font-family:var(--titre);line-height:1.15;margin:0}
+p{margin:0 0 1em}
+.saut{position:absolute;left:-999px;top:0;background:var(--encre);color:#fff;padding:.6rem 1rem;z-index:10}
+.saut:focus{left:0}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.conteneur{width:min(100% - 2.5rem,70rem);margin-inline:auto}
+
+/* en-tête */
+.entete{border-bottom:1px solid var(--filet);background:var(--papier)}
+.entete-ligne{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.6rem 0}
+.marque{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--encre);font:700 1.3rem var(--titre);text-transform:uppercase;letter-spacing:.04em}
+.entete nav ul{display:flex;gap:1.4rem;flex-wrap:wrap}
+.entete nav a{color:var(--encre);text-decoration:none;font-weight:700;padding:.4rem 0;border-bottom:2px solid transparent}
+.entete nav a:hover{border-color:var(--orange);color:var(--encre)}
+
+/* bords en festons (comme les bulles du journal papier) */
+.festons{position:relative;background:var(--peche)}
+.festons::before,.festons::after{content:"";position:absolute;left:0;right:0;height:14px;pointer-events:none}
+.festons::before{top:-13px;background:radial-gradient(circle at 50% 100%,var(--peche) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.festons::after{bottom:-13px;background:radial-gradient(circle at 50% 0,var(--peche) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.festons--haut::after{display:none}
+
+/* une : titre du journal */
+.une{padding:clamp(1.8rem,5vw,3.4rem) 0 clamp(2.2rem,5vw,3.4rem);text-align:center}
+.journal{font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(2.6rem,11vw,7.5rem);line-height:1;padding:.18em 0;border-block:3px solid var(--encre)}
+.sous-titre{font:1.5rem/1 var(--script);font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 0}
+
+/* vitrine du dernier numéro */
+.vitrine{margin-bottom:3.5rem;padding:2.2rem 0 2.6rem}
+.vitrine-grille,.numero-tete{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:clamp(1.5rem,5vw,3.5rem);align-items:center}
+.couverture{display:block;transform:rotate(-1.6deg);box-shadow:0 .5rem 1.6rem rgba(60,30,20,.22);border:6px solid #fff;background:#fff}
+.couverture:hover{transform:rotate(0)}
+.etiquette{font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:.82rem;color:var(--douce);margin-bottom:.2rem}
+.theme{font-family:var(--script);font-weight:400;font-size:clamp(3.4rem,9vw,6rem);line-height:.95;margin:0 0 .6rem}
+.accroche{font-size:1.2rem;max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.bouton{display:inline-block;background:var(--sarcelle);color:#fff;padding:.7rem 1.4rem;border-radius:99px;font-weight:700;text-decoration:none}
+.bouton:hover{background:var(--sarcelle-fonce);color:#fff}
+.bouton-clair{background:#fff;color:var(--sarcelle-fonce);box-shadow:inset 0 0 0 2px var(--sarcelle)}
+.bouton-clair:hover{background:var(--peche-claire);color:var(--sarcelle-fonce)}
+
+/* blocs, titres */
+.bloc{margin-bottom:3.5rem}
+.titre-section{font-size:1.7rem;margin:0 0 1rem}
+.titre-page{font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 1.4rem}
+.fil{font-size:.95rem;color:var(--douce);padding:1.2rem 0 .4rem}
+.fil a{color:var(--douce)}
+.plus{margin-top:1.2rem;font-weight:700}
+
+/* sommaire */
+.sommaire{border-top:1px solid var(--filet)}
+.ligne a{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:1rem;padding:1rem .4rem;border-bottom:1px solid var(--filet);text-decoration:none;color:var(--encre)}
+.ligne a:hover{background:var(--peche-claire)}
+.ligne-pages{font:700 1rem var(--titre);color:var(--douce);padding-top:.15rem}
+.ligne-corps{display:block}
+.ligne-titre{display:block;font:700 1.25rem/1.25 var(--titre);color:var(--sarcelle-fonce)}
+.ligne a:hover .ligne-titre{text-decoration:underline}
+.ligne-desc{display:block;margin-top:.25rem;max-width:46rem}
+.ligne-meta{display:block;margin-top:.3rem;font-size:.88rem;color:var(--douce)}
+.liste-rubriques li{padding:.9rem 0;border-bottom:1px solid var(--filet);font:700 1.4rem var(--titre)}
+.liste-rubriques .ligne-meta{display:inline;font:400 .9rem var(--texte);margin-left:.6rem}
+.grille-numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:2rem}
+.grille-numeros a{display:block;text-decoration:none;color:var(--encre)}
+.grille-numeros img{box-shadow:0 .3rem 1rem rgba(60,30,20,.2);margin-bottom:.8rem;border:4px solid #fff}
+.grille-theme{display:block;font:400 2.2rem/1 var(--script)}
+.insta{max-width:46rem}
+
+/* page numéro */
+.numero-tete{padding:1rem 0 2.5rem;align-items:start}
+.numero-tete .couverture{transform:none}
+.intro p{max-width:38rem}
+
+/* article */
+.article{max-width:46rem}
+.article-tete h1{font-size:clamp(2rem,6vw,3.2rem);margin:.4rem 0 .8rem}
+.puce{display:inline-block;background:var(--peche);color:var(--encre);padding:.15rem .8rem;border-radius:99px;font-size:.88rem;font-weight:700;text-decoration:none;margin-right:.4rem}
+.puce:hover{background:var(--orange);color:var(--encre)}
+.chapeau{font:italic 700 1.25rem/1.45 var(--titre);color:var(--douce)}
+.signature{font-size:.95rem;color:var(--douce);padding-bottom:1.2rem;border-bottom:1px solid var(--filet);margin-bottom:1.8rem}
+.texte{font-size:1.1875rem;line-height:1.75;max-width:40rem}
+.texte h2{font-size:1.6rem;margin:2.2rem 0 .8rem}
+.texte h3{font-size:1.3rem;margin:1.8rem 0 .6rem}
+.texte blockquote{margin:1.4rem 0;padding:.2rem 0 .2rem 1.2rem;border-left:4px solid var(--peche);font-style:italic}
+.texte ul,.texte ol{list-style:revert;padding-left:1.4rem;margin:0 0 1em}
+.texte li{margin-bottom:.4rem}
+.note-texte{font-size:.9rem;color:var(--douce)}
+.mise-en-page{margin-top:2.5rem}
+.mise-en-page figure{margin:0 0 1.2rem}
+.mise-en-page img{width:100%;border:1px solid var(--filet);border-radius:.3rem;background:#fff}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+.pager a{display:block;padding:1rem 1.2rem;border:2px solid var(--peche);border-radius:.6rem;text-decoration:none;color:var(--encre);font:700 1.05rem var(--titre)}
+.pager a:hover{background:var(--peche-claire)}
+.pager span{display:block;font:700 .8rem var(--texte);text-transform:uppercase;letter-spacing:.08em;color:var(--douce)}
+.pager-suiv{grid-column:2;text-align:right}
+.pager-prec{grid-column:1}
+
+/* pied de page */
+.pied{margin-top:5rem;padding:2.4rem 0 2.2rem}
+.pied-grille{display:flex;align-items:center;gap:2rem}
+.pied-grille img{width:5.2rem;height:auto;flex:none}
+.pied-titre{font:700 1.4rem var(--titre);text-transform:uppercase;margin:0 0 .3rem}
+.pied a{color:var(--encre)}
+.mentions{font-size:.85rem}
+
+@media (max-width:760px){
+  .vitrine-grille,.numero-tete{grid-template-columns:1fr}
+  .couverture{max-width:17rem;margin-inline:auto}
+  .ligne a{grid-template-columns:3.2rem minmax(0,1fr);gap:.6rem}
+  .pager{grid-template-columns:1fr}.pager-suiv,.pager-prec{grid-column:1;text-align:left}
+}
+@media (prefers-reduced-motion:no-preference){.couverture{transition:transform .25s ease}}
+@media print{.entete,.pied,.pager{display:none}}

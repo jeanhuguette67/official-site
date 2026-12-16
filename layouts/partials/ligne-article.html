@@ -1,0 +1,10 @@
+<li class="ligne">
+  <a href="{{ .RelPermalink }}">
+    <span class="ligne-pages">p.&nbsp;{{ .Params.pages_label }}</span>
+    <span class="ligne-corps">
+      <span class="ligne-titre">{{ .Title }}</span>
+      {{ with .Params.description }}<span class="ligne-desc">{{ . }}</span>{{ end }}
+      <span class="ligne-meta">{{ index .Params.rubriques 0 }}{{ with .Params.auteurs }} · {{ delimit . ", " " et " }}{{ end }}</span>
+    </span>
+  </a>
+</li>

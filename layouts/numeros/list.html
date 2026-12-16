@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="conteneur bloc">
+  <h1 class="titre-page">Tous les numéros</h1>
+  <ul class="grille-numeros">
+    {{ range sort .Sections "Params.numero" "desc" }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <img src="{{ .Params.couverture | relURL }}" width="{{ .Params.couverture_largeur }}" height="{{ .Params.couverture_hauteur }}" alt="" loading="lazy">
+        <span class="etiquette">N°{{ .Params.numero }} · {{ .Date | time.Format "January 2006" }}</span>
+        <span class="grille-theme">{{ .Params.theme }}</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

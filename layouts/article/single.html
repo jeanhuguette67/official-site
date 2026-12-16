@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ $numero := .CurrentSection }}
+<article class="conteneur article">
+  <nav class="fil" aria-label="Fil d’Ariane">
+    <a href="{{ "numeros/" | relURL }}">Numéros</a> <span aria-hidden="true">/</span>
+    <a href="{{ $numero.RelPermalink }}">N°{{ .Params.numero }} · {{ $numero.Params.theme }}</a>
+  </nav>
+  <header class="article-tete">
+    <p>{{ range .Params.rubriques }}{{ $rub := . }}{{ with site.GetPage (printf "/rubriques/%s" (urlize $rub)) }}<a class="puce" href="{{ .RelPermalink }}">{{ $rub }}</a>{{ end }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}<p class="chapeau">{{ . }}</p>{{ end }}
+    <p class="signature">{{ with .Params.auteurs }}Par {{ delimit . ", " " et " }} · {{ end }}{{ if gt (len .Params.images) 1 }}pages{{ else }}page{{ end }} {{ .Params.pages_label }} du numéro {{ .Params.numero }}</p>
+  </header>
+
+  {{ with .Content }}
+  <div class="texte">{{ . }}</div>
+  <p class="note-texte">Version texte du journal, transcrite automatiquement : la mise en page d’origine est juste en dessous.</p>
+  {{ end }}
+
+  <section class="mise-en-page" aria-label="Pages du journal">
+    <h2 class="titre-section{{ if not .Content }} cache{{ end }}">La page dans le journal</h2>
+    {{ range .Params.images }}
+    <figure>
+      <a href="{{ .src | relURL }}"><img src="{{ .src | relURL }}" width="{{ .l }}" height="{{ .h }}" loading="lazy" alt="{{ .alt }}"></a>
+    </figure>
+    {{ end }}
+    <p class="note-texte">Touchez une page pour l’ouvrir en grand.</p>
+  </section>
+
+  {{ $pages := $numero.RegularPages.ByWeight }}
+  <nav class="pager" aria-label="Autres articles du numéro">
+    {{ range $i, $p := $pages }}{{ if eq $p $.Page }}
+      {{ if gt $i 0 }}{{ with index $pages (sub $i 1) }}<a class="pager-prec" href="{{ .RelPermalink }}"><span>Précédent</span>{{ .Title }}</a>{{ end }}{{ end }}
+      {{ if lt (add $i 1) (len $pages) }}{{ with index $pages (add $i 1) }}<a class="pager-suiv" href="{{ .RelPermalink }}"><span>Suivant</span>{{ .Title }}</a>{{ end }}{{ end }}
+    {{ end }}{{ end }}
+  </nav>
+  <p class="plus"><a href="{{ $numero.Params.pdf | relURL }}">Télécharger le numéro complet en PDF ({{ $numero.Params.pdf_taille }})</a></p>
+</article>
+{{ end }}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} · le journal du lycée{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta property="og:image" content="{{ "img/logo.png" | absURL }}">
+<meta name="theme-color" content="#fdd3c4">
+<link rel="icon" href="{{ "favicon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/playfair-display-latin-700-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+{{ partial "entete.html" . }}
+<main id="contenu">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "pied.html" . }}
+</body>
+</html>

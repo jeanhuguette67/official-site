@@ -1,0 +1,83 @@
+# Sommaire du numéro : à remplir à la main pour chaque nouveau numéro.
+# Les pages se notent « 3 », « 6-8 » ou [3, 4]. Les textes à la main vont dans sources/21/textes/<nom>.md
+numero: 21
+theme: La santé
+date: 2026-12-01
+pdf: neugets-21.pdf
+accroche: "Faire du sport, bien dormir, bien manger, se sentir bien dans sa tête : que veut dire « être en bonne santé » ? Cantine, infirmerie, stress, sport et Octobre rose au sommaire."
+introduction: |
+  Pour ce nouveau numéro du Neuget’s, nous avons choisi de consacrer notre dossier à la santé, un élément essentiel qui influence notre quotidien. Mais finalement, qu’est-ce que cela signifie, être en bonne santé ? Est-ce simplement faire du sport et être actif physiquement ? Ou est-ce aussi se sentir bien dans sa tête et dans son corps ? Autant de questions auxquelles nous avons tenté de répondre tout au long de ce journal.
+
+  Vous pourrez retrouver l’interview du cuisinier de la cantine, qui nous en apprendra davantage sur l’alimentation. Puis, vous découvrirez une interview de l’infirmière scolaire, qui nous éclairera sur les différentes facettes de la santé, suivi d’une étude sur le stress scolaire. Enfin, nous nous intéresserons à la place du sport dans notre bien-être à travers une interview de M. Motsch.
+
+  Nous espérons que ce nouveau numéro vous plaira et vous permettra d’en apprendre davantage sur un sujet qui nous concerne tous !
+
+  Bonne lecture à toutes et à tous !
+articles:
+  - titre: L’EM du mois
+    pages: 2
+    rubrique: Édito
+    description: "L’édito du mois : qu’est-ce que « être en bonne santé » ? Le corps, le mental, la vie avec les autres, et le temps qu’on prend pour soi."
+  - titre: Le sport est-il nécessaire pour être en bonne santé ?
+    pages: 3
+    rubrique: Dossier santé
+    auteurs: [Mélodie Hoerth]
+    description: "Interview de M. Motsch, professeur d’EPS : faut-il faire du sport pour être en bonne santé ? Les 30 minutes d’activité par jour, les chiffres et les bienfaits pour le moral."
+  - titre: "Les luttes contre les cancers : octobre rose"
+    pages: 4
+    rubrique: Dossier santé
+    auteurs: [Oléane Zenns, Ellie Simon]
+    texte: octobre-rose
+    description: "Histoire, chiffres et critiques d’Octobre rose, la campagne de dépistage du cancer du sein, avec un témoignage et la mobilisation d’une classe de TG1."
+  - titre: Préventions des mois du 2ème numéro
+    pages: 5
+    rubrique: Dossier santé
+    texte: calendrier-prevention
+    description: "Le calendrier des journées et semaines de prévention santé, de décembre à mars."
+  - titre: L’impact du stress
+    pages: 6-8
+    rubrique: Dossier santé
+    auteurs: [Eva Pires, Manon Friot, Clara Regarte]
+    description: "Enquête sur le stress des lycéens : Parcoursup, pression des parents et des notes, sommeil, et conseils de la psychologue du lycée."
+  - titre: Point Mode
+    pages: 9-11
+    rubrique: Mode
+    auteurs: [Océane Wolff]
+    texte: point-mode
+    description: "Les tendances de l’hiver : polaire, chaussettes à paillettes, écharpes, et un petit « pour ou contre » stylé."
+  - titre: Dans les coulisses de la cantine
+    pages: 12-13
+    rubrique: Dossier santé
+    auteurs: [Rafaël Loeb, Germain Baal]
+    description: "Rencontre avec le chef cuisinier : loi Egalim, origine des viandes, hygiène, menus à 2,60 € par élève."
+  - titre: "Interview d’un professeur de bac pro : M. Obernesser"
+    pages: 14-15
+    rubrique: Dossier santé
+    auteurs: [Baptiste Burger]
+    texte: interview-obernesser
+    description: "Interview de M. Obernesser, enseignant en mécanique automobile, sur la sécurité et les risques au travail des apprentis."
+  - titre: Neug’oscope du mois
+    pages: 16-17
+    rubrique: Détente
+    auteurs: [Aubeline, Shamla]
+    texte: neugoscope
+    description: "L’horoscope humoristique du mois, signe par signe."
+  - titre: J’ai déjà / J’ai jamais
+    pages: 18
+    rubrique: Détente
+    texte: jai-deja-jai-jamais
+    description: "Un jeu santé : dix affirmations, à vous de répondre « j’ai déjà » ou « j’ai jamais »."
+  - titre: Dans les coulisses de l’infirmerie scolaire
+    pages: 19
+    rubrique: Dossier santé
+    auteurs: [Aubeline, Shamla]
+    texte: infirmerie
+    description: "Rencontre avec l’infirmerie scolaire : écoute, sommeil, alimentation, et qui contacter au lycée en cas de besoin."
+  - titre: Le test de personnalité du Neuget’s
+    pages: 20-21
+    rubrique: Détente
+    description: "Quelle maladie seriez-vous ? Un quiz humoristique en six questions."
+  - titre: Être malade au lycée
+    pages: 22
+    rubrique: Détente
+    description: "Une bande dessinée sur un rhume qui se propage de pupitre en pupitre."

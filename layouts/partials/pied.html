@@ -1,0 +1,11 @@
+<footer class="pied festons festons--haut">
+  <div class="conteneur pied-grille">
+    <img src="{{ "img/logo.png" | relURL }}" alt="Le Neuget’s" width="102" height="150" loading="lazy">
+    <div>
+      <p class="pied-titre">Le Neuget’s</p>
+      <p>Le journal du lycée, réalisé par les élèves.</p>
+      <p><a href="{{ site.Params.instagram }}" rel="noopener">{{ site.Params.instagramPseudo }} sur Instagram</a></p>
+      {{ with site.Params.mentions }}<p class="mentions">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+</footer>

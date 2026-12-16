@@ -1,0 +1,36 @@
+# Adresse du site : à remplacer par la vôtre (ou laissée telle quelle, la mise en ligne la corrige).
+baseURL = "https://example.org/"
+languageCode = "fr"
+defaultContentLanguage = "fr"
+title = "Le Neuget’s"
+enableRobotsTXT = true
+removePathAccents = true
+
+[taxonomies]
+  rubrique = "rubriques"
+
+[params]
+  description = "Le Neuget’s, le journal du lycée : articles, interviews et dossiers, numéro après numéro."
+  instagram = "https://www.instagram.com/journalofficielneugets/"
+  instagramPseudo = "@journalofficielneugets"
+  # Mentions légales (directeur de publication, etc.) : à compléter, elles s'afficheront en bas de page.
+  mentions = ""
+
+# Les PDF des numéros restent dans « sources/ » et sont publiés dans /numeros/ sans copie.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "sources"
+    target = "static/numeros"
+    includeFiles = "/**/*.pdf"

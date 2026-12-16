@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $numeros := sort (site.GetPage "/numeros").Sections "Params.numero" "desc" }}
+{{ with index $numeros 0 }}
+{{ $n := . }}
+<section class="une" aria-label="Le journal">
+  <div class="conteneur">
+    <h1 class="journal">Le Neuget’s</h1>
+    <p class="sous-titre">Le journal du lycée</p>
+  </div>
+</section>
+
+<section class="vitrine festons">
+  <div class="conteneur vitrine-grille">
+    <a class="couverture" href="{{ $n.RelPermalink }}">
+      <img src="{{ $n.Params.couverture | relURL }}" width="{{ $n.Params.couverture_largeur }}" height="{{ $n.Params.couverture_hauteur }}" alt="Couverture du numéro {{ $n.Params.numero }} du Neuget’s : {{ $n.Params.theme }}">
+    </a>
+    <div class="vitrine-texte">
+      <p class="etiquette">Numéro {{ $n.Params.numero }} · {{ $n.Date | time.Format "January 2006" }}</p>
+      <h2 class="theme">{{ $n.Params.theme }}</h2>
+      <p class="accroche">{{ $n.Params.accroche }}</p>
+      <p class="actions">
+        <a class="bouton" href="{{ $n.RelPermalink }}">Lire le numéro</a>
+        <a class="bouton bouton-clair" href="{{ $n.Params.pdf | relURL }}">Télécharger le PDF ({{ $n.Params.pdf_taille }})</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="conteneur bloc">
+  <h2 class="titre-section">Dans ce numéro</h2>
+  <ol class="sommaire">
+    {{ range $n.Pages.ByWeight }}{{ partial "ligne-article.html" . }}{{ end }}
+  </ol>
+  <p class="plus"><a href="{{ "numeros/" | relURL }}">Tous les numéros</a></p>
+</section>
+{{ end }}
+
+<section class="conteneur bloc insta">
+  <h2 class="titre-section">Entre deux numéros</h2>
+  <p>Interviews complètes, coulisses et actualités du journal : retrouvez-nous sur Instagram, <a href="{{ site.Params.instagram }}" rel="noopener">{{ site.Params.instagramPseudo }}</a>.</p>
+</section>
+{{ end }}
